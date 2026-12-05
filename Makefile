@@ -15,7 +15,7 @@
 # You should have received a copy of the GNU General Public License
 # along with BontaOS.  If not, see <https://www.gnu.org/licenses/>.
 
-.PHONY: build install run clean get_dependencies
+.PHONY: build install run clean get_dependencies get_documentation
 
 IMAGE_CREATOR = image_creator/build/image_creator
 BOOTLOADER_IMAGE = bootloader/build/BOOTX64.EFI
@@ -74,3 +74,53 @@ get_dependencies:
 	git clone git@github.com:bontasf/image_creator.git
 	git clone git@github.com:bontasf/bootloader.git
 	git clone git@github.com:bontasf/kernel.git
+
+# The specifications BontaOS is written against. Their publishers keep the copyright, so they are not
+# part of the repository: this target downloads them into docs/ from where they were found and checks
+# that each one is, byte for byte, the file the code was written against. uefi.org refuses scripted
+# downloads, so the Internet Archive's copy of the same link is the fallback for its two files.
+DOCUMENTATION = \
+	docs/ACPI_Spec_6_5_Aug29.pdf \
+	docs/UEFI_Spec_2_10_Aug29.pdf \
+	docs/serial-ata-ahci-spec-rev1-3-1.pdf \
+	docs/SerialATA_Revision_3_1_Gold.pdf \
+	docs/ATA-ATAPI-7-1.pdf \
+	docs/PCI_SPEV_V3_0.pdf \
+	docs/fatspec.pdf
+
+UEFI_FORUM = https://uefi.org/sites/default/files/resources
+ARCHIVE    = https://web.archive.org/web
+
+# $(call download,File,Sha256,Url[,FallbackUrl])
+define download
+	@mkdir -p $(dir $(1))
+	@echo "Downloading $(notdir $(1))"
+	@curl --fail --silent --show-error --location --output $(1).part $(3) \
+		|| { [ -n "$(4)" ] && echo "  refused; using the Internet Archive copy instead" \
+		     && curl --fail --silent --show-error --location --output $(1).part $(4); }
+	@echo "$(2)  $(1).part" | sha256sum --check --quiet
+	@mv $(1).part $(1)
+endef
+
+get_documentation: $(DOCUMENTATION)
+
+docs/ACPI_Spec_6_5_Aug29.pdf:
+	$(call download,$@,9cbe9f1767a29eb42289fd915286c80a9d3793bccb938bd50dfbc590645f3fcc,$(UEFI_FORUM)/ACPI_Spec_6_5_Aug29.pdf,$(ARCHIVE)/20241231013228id_/$(UEFI_FORUM)/ACPI_Spec_6_5_Aug29.pdf)
+
+docs/UEFI_Spec_2_10_Aug29.pdf:
+	$(call download,$@,ad9fb298458bb89583dbbd4c876d3302abb8840cfab1b55ca4bc06738831fa75,$(UEFI_FORUM)/UEFI_Spec_2_10_Aug29.pdf,$(ARCHIVE)/20250104232714id_/$(UEFI_FORUM)/UEFI_Spec_2_10_Aug29.pdf)
+
+docs/serial-ata-ahci-spec-rev1-3-1.pdf:
+	$(call download,$@,3bbd4b7fc7dbef60948f3e56575d860ffc02a4d3571a20cd757aa2b22fa8e56a,https://www.intel.com/content/dam/www/public/us/en/documents/technical-specifications/serial-ata-ahci-spec-rev1-3-1.pdf)
+
+docs/SerialATA_Revision_3_1_Gold.pdf:
+	$(call download,$@,2a54a58a6d4071f6817895c79faca7254325546e724d2e879159d7ffc333e8bf,https://sata-io.org/system/files/specifications/SerialATA_Revision_3_1_Gold.pdf)
+
+docs/ATA-ATAPI-7-1.pdf:
+	$(call download,$@,b58dfcfb2c59a741a6a435f0746f657312c1fa6a926ce27e3be3a4479a2bb04e,https://users.utcluj.ro/~baruch/media/sie/labor/ATA-ATAPI/d1532v1r4b-ATA-ATAPI-7.pdf)
+
+docs/PCI_SPEV_V3_0.pdf:
+	$(call download,$@,74d05cd79ae9cb1c38e89669c5f5735e521d7e209f03eef11168a5c2f6771019,https://lekensteyn.nl/files/docs/PCI_SPEV_V3_0.pdf)
+
+docs/fatspec.pdf:
+	$(call download,$@,3c139dad245420ed25b088f7c2f5c4ac1e7c558d224673f4ff43a76d2b799670,https://www.cs.fsu.edu/~cop4610t/assignments/project3/spec/fatspec.pdf)

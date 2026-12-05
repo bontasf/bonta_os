@@ -42,3 +42,7 @@ image_creator
 bootloader
 
 *.log
+
+# Specifications, downloaded by make get_documentation
+docs/*.pdf
+docs/*.part
