@@ -46,3 +46,7 @@ bootloader
 # Specifications, downloaded by make get_documentation
 docs/*.pdf
 docs/*.part
+
+# Design documents and local assistant instructions, kept out of the repository
+design/
+CLAUDE.md
