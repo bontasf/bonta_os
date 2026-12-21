@@ -61,6 +61,9 @@ typedef void VOID;
 
 typedef UINT64 STATUS;
 
+typedef UINT64 PHYSICAL_ADDRESS;
+typedef UINT64 VIRTUAL_ADDRESS;
+
 #define E_OK 0x00000000
 #define E_NOT_OK 0x00000001
 
@@ -170,6 +173,8 @@ typedef struct _KERNEL_BOOT_INFORMATION
     VIDEO_ADAPTER *VideoAdapter;
     HII_CHARACTERS *CharatersBitmap;
 } KERNEL_BOOT_INFORMATION;
+
+#define PHYSICAL_MEMORY_PAGE_SIZE 4096
 
 UINT64 API PhysicalToVirtual(UINT64 PhysicalAddress);
 

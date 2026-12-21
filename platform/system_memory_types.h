@@ -39,4 +39,15 @@
 #define MEMORY_ISA_VALID 0x4000000000000000
 #define MEMORY_ISA_MASK 0x0FFFF00000000000
 
+typedef enum _MEMORY_CACHE_TYPE
+{
+    MemoryCacheWriteBack        = 0,
+    MemoryCacheWriteThrough     = 1,
+    MemoryCacheUncacheableMinus = 2,
+    MemoryCacheUncacheable      = 3,
+    /* PAT entries 4 and 5 repeat write-back and write-through */
+    MemoryCacheWriteCombining   = 6,
+    MemoryCacheWriteProtected   = 7,
+} MEMORY_CACHE_TYPE;
+
 #endif /* _MEMORY_CONTROLLER_TYPES_H_ */

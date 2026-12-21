@@ -62,7 +62,8 @@ run: install
 	-device usb-mouse \
 	-rtc base=localtime \
 	-nic user,model=virtio-net-pci \
-	-device intel-hda -device hda-duplex
+	-audiodev none,id=audio \
+	-device intel-hda -device hda-duplex,audiodev=audio
 
 clean:
 	cd image_creator && $(MAKE) clean
