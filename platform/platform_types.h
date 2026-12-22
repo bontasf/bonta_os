@@ -23,13 +23,13 @@
 #define API __attribute__((ms_abi))
 #define NAKED __attribute__((naked))
 #define PACKED __attribute__((packed))
-#define NO_CALLER_SAVED_REGISTERS __attribute__((no_caller_saved_registers))
 #define PACKED_64 __attribute__((aligned(8)))
 #define PACKED_128 __attribute__((aligned(16)))
 
 #define ASM __asm__ volatile
 #define INTERRUPT __attribute__((interrupt))
 #define NORETURN __attribute__((noreturn))
+#define REALIGN_STACK __attribute__((force_align_arg_pointer))
 
 #define IN
 #define OUT
