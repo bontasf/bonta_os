@@ -17,11 +17,22 @@
  * along with BontaOS.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef _MEMORY_CONTROLLER_TYPES_H_
-#define _MEMORY_CONTROLLER_TYPES_H_
+#ifndef _SYSTEM_MEMORY_TYPES_H_
+#define _SYSTEM_MEMORY_TYPES_H_
+
+/***************************************************************************************************
+ *  INCLUDES
+ **************************************************************************************************/
 
 #include "platform_types.h"
 
+/***************************************************************************************************
+ *  DEFINES
+ **************************************************************************************************/
+
+#define SYSTEM_MEMORY_PAGE_SIZE 4096
+
+/* UEFI memory attributes */
 #define MEMORY_UC 0x0000000000000001
 #define MEMORY_WC 0x0000000000000002
 #define MEMORY_WT 0x0000000000000004
@@ -39,6 +50,13 @@
 #define MEMORY_ISA_VALID 0x4000000000000000
 #define MEMORY_ISA_MASK 0x0FFFF00000000000
 
+/* Must match MEMORY_CACHE_TYPE */
+#define SYSTEM_MEMORY_PAGE_ATTRIBUTE_TABLE 0x0501040600070406ULL
+
+/***************************************************************************************************
+ *  TYPES
+ **************************************************************************************************/
+
 typedef enum _MEMORY_CACHE_TYPE
 {
     MemoryCacheWriteBack        = 0,
@@ -50,4 +68,16 @@ typedef enum _MEMORY_CACHE_TYPE
     MemoryCacheWriteProtected   = 7,
 } MEMORY_CACHE_TYPE;
 
-#endif /* _MEMORY_CONTROLLER_TYPES_H_ */
+typedef struct _SYSTEM_MEMORY_BOOTSTRAP_INFORMATION
+{
+    VIRTUAL_ADDRESS KernelBaseAddress;
+    VIRTUAL_ADDRESS DirectMapBaseAddress;
+    VIRTUAL_ADDRESS StackBaseAddress;
+    PHYSICAL_ADDRESS PageMapLevel4PhysicalAddress;
+    PHYSICAL_ADDRESS MemoryDescriptorRegions;
+    UINT64 MemoryDescriptorRegionCount;
+    PHYSICAL_ADDRESS BootstrapAllocatorReservedRegionStartAddress;
+    UINT64 BootstrapAllocatorReservedNumberOfPages;
+} SYSTEM_MEMORY_BOOTSTRAP_INFORMATION;
+
+#endif /* _SYSTEM_MEMORY_TYPES_H_ */

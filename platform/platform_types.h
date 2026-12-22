@@ -115,7 +115,7 @@ typedef enum _MEMORY_TYPE
 
 typedef struct _MEMORY_REGION_DESCRIPTOR
 {
-    UINT64 PhysicalStart;
+    PHYSICAL_ADDRESS PhysicalStart;
     UINT64 PageCount;
     MEMORY_TYPE Type;
     UINT64 Attribute;
@@ -164,7 +164,7 @@ typedef struct _HII_CHARACTERS
     HII_LETTER_BITMAP Letters[0x100];
 } PACKED HII_CHARACTERS;
 
-typedef UINT64 (API *PHYSICAL_TO_VIRTUAL_MAP)(UINT64 PhysicalAddress);
+typedef VIRTUAL_ADDRESS (API *PHYSICAL_TO_VIRTUAL_MAP)(PHYSICAL_ADDRESS PhysicalAddress);
 
 typedef struct _KERNEL_BOOT_INFORMATION
 {
@@ -174,10 +174,8 @@ typedef struct _KERNEL_BOOT_INFORMATION
     HII_CHARACTERS *CharatersBitmap;
 } KERNEL_BOOT_INFORMATION;
 
-#define PHYSICAL_MEMORY_PAGE_SIZE 4096
+VIRTUAL_ADDRESS API PhysicalToVirtual(PHYSICAL_ADDRESS PhysicalAddress);
 
-UINT64 API PhysicalToVirtual(UINT64 PhysicalAddress);
-
-UINT64 API VirtualToPhysical(UINT64 VirtualAddress);
+PHYSICAL_ADDRESS API VirtualToPhysical(VIRTUAL_ADDRESS VirtualAddress);
 
 #endif /* _PLATFORM_TYPES_H_ */
