@@ -1,5 +1,11 @@
 # bonta_os
 
+## Build
+
+`make run` builds with LLVM (clang, lld). `make run COMPILER=gcc` builds with GCC instead; the
+bootloader then needs the MinGW-w64 cross compiler (`gcc-mingw-w64-x86-64` on Ubuntu). Each
+repository keeps its compiler and linker options in `toolchain/<compiler>.mk`.
+
 ## Specifications
 
 `make get_documentation` downloads the specifications BontaOS is written against into `docs/` and

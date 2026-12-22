@@ -17,20 +17,16 @@
 
 .PHONY: build install run clean get_dependencies get_documentation
 
+COMPILER ?= llvm
+
 IMAGE_CREATOR = image_creator/build/image_creator
 BOOTLOADER_IMAGE = bootloader/build/BOOTX64.EFI
 KERNEL_IMAGE = kernel/build/Kernel.bin
 
-$(IMAGE_CREATOR):
-	cd image_creator && $(MAKE) build
-
-$(BOOTLOADER_IMAGE):
-	cd bootloader && $(MAKE) build
-
-$(KERNEL_IMAGE):
-	cd kernel && $(MAKE) build
-
-build: $(IMAGE_CREATOR) $(BOOTLOADER_IMAGE) $(KERNEL_IMAGE)
+build:
+	cd image_creator && $(MAKE) build COMPILER=$(COMPILER)
+	cd bootloader && $(MAKE) build COMPILER=$(COMPILER)
+	cd kernel && $(MAKE) build COMPILER=$(COMPILER)
 
 install: build
 	rm -rf build
